@@ -21,4 +21,5 @@ if (process.argv.includes("--dev")) {
   app.use(express.static(at("../dist")));
 }
 
-app.listen(port, () => console.log(`Document checker: http://localhost:${port}`));
+// 0.0.0.0 accepts connections from outside the machine, which hosting services need.
+app.listen(port, "0.0.0.0", () => console.log(`Document checker: http://localhost:${port}`));
