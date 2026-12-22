@@ -1,0 +1,13 @@
+{
+  "name": "document-checker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"checks/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
