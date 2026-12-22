@@ -96,6 +96,7 @@ export function App() {
       await analyzeFile(pdf);
     } catch {
       if (before !== latest.current) return;
+      setResult(null);
       setError("Could not load the sample.");
       setBusy(false);
     }
@@ -196,16 +197,25 @@ export function App() {
             <button type="button" onClick={startOver}>Start over</button>
             <p className="note">PDF text, including name and address, is sent to Groq.</p>
           </form>
-          <PolicyText key={`text-${round}`} form={form} complete={complete} result={result} typed={typed} />
-          <Results
-            key={round}
-            form={form}
-            complete={complete}
-            result={result}
-            facts={{ ...NO_FACTS, ...result.facts, ...typed }}
-            onType={(change) => setTyped((old) => ({ ...old, ...change }))}
-            onTryCorrected={sample === "low-coverage" ? () => trySample("low-coverage-corrected") : undefined}
-          />
+          {/* The last document's result must never sit next to a new one. */}
+          {busy ? (
+            <div className="banner reading" role="status">
+              <h2>Reading your PDF...</h2>
+            </div>
+          ) : (
+            <>
+              <PolicyText key={`text-${round}`} form={form} complete={complete} result={result} typed={typed} />
+              <Results
+                key={round}
+                form={form}
+                complete={complete}
+                result={result}
+                facts={{ ...NO_FACTS, ...result.facts, ...typed }}
+                onType={(change) => setTyped((old) => ({ ...old, ...change }))}
+                onTryCorrected={sample === "low-coverage" ? () => trySample("low-coverage-corrected") : undefined}
+              />
+            </>
+          )}
         </main>
       )}
     </>

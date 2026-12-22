@@ -74,6 +74,7 @@ input[aria-invalid="true"] { border-color: var(--failed); }
 .banner.ready { background: var(--ok); }
 .banner.needs_fixing { background: var(--bad); }
 .banner.check_yourself { background: var(--warn); }
+.banner.reading { grid-column: 2 / -1; align-self: start; background: #fff; }
 article { background: var(--panel); padding: 0.9rem 1.25rem; border-bottom: 1px solid #dde5e7; }
 article.fail { border-left: 5px solid var(--failed); }
 article.unclear { border-left: 5px solid #c78b00; }
@@ -91,6 +92,7 @@ article > button { margin-top: 0.5rem; }
   .columns { grid-template-columns: 1fr; }
   /* The verdict comes first when the columns stack. */
   .columns > section[aria-live] { order: -1; }
+  .banner.reading { grid-column: 1; order: -1; }
 }
 @media (max-width: 600px) {
   h1 { font-size: 1.8rem; }
