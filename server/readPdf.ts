@@ -63,6 +63,11 @@ function toLines(pieces: Piece[]): string[] {
 }
 
 export async function readPdf(data: Uint8Array): Promise<Line[]> {
+  return (await readDocument(data)).lines;
+}
+
+// Also reports how many pages the file has, including pages with no text.
+export async function readDocument(data: Uint8Array): Promise<{ lines: Line[]; pageCount: number }> {
   if (data.byteLength > MAX_BYTES) throw new PdfError("too_large");
   // A PDF announces itself near the start of the file.
   if (!Buffer.from(data.subarray(0, 1024)).includes("%PDF-")) throw new PdfError("not_pdf");
@@ -87,7 +92,7 @@ export async function readPdf(data: Uint8Array): Promise<Line[]> {
       for (const text of toLines(pieces)) lines.push({ page, text });
     }
     if (lines.length === 0) throw new PdfError("no_text");
-    return lines;
+    return { lines, pageCount: pdf.numPages };
   } catch (error) {
     if (error instanceof PdfError) throw error;
     if (error instanceof Error && error.name === "PasswordException") throw new PdfError("password");

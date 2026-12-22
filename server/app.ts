@@ -24,6 +24,9 @@ export function createApp(run = analyze) {
             date: result.source === "saved" ? result.date : undefined,
             lines: result.lines,
             facts: result.facts,
+            conflict: result.conflict,
+            pageCount: result.source === "live" ? result.pageCount : undefined,
+            pagesRead: result.source === "live" ? result.pagesRead : undefined,
           };
     res.json(body);
   });

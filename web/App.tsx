@@ -196,7 +196,7 @@ export function App() {
             <button type="button" onClick={startOver}>Start over</button>
             <p className="note">PDF text, including name and address, is sent to Groq.</p>
           </form>
-          <PolicyText form={form} complete={complete} result={result} typed={typed} />
+          <PolicyText key={`text-${round}`} form={form} complete={complete} result={result} typed={typed} />
           <Results
             key={round}
             form={form}

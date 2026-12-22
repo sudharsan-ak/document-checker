@@ -9,6 +9,11 @@ export interface ApiResult {
   model?: string;
   date?: string;
   reason?: "no_key" | "limit" | "failed";
+  // Liability lines that disagree with each other, from the whole document.
+  conflict?: { page: number; text: string }[];
+  // Live answers only: how long the file is and which pages the AI was sent.
+  pageCount?: number;
+  pagesRead?: number[];
 }
 
 export interface ApiError {

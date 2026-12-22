@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { AiError, callGroq, MODEL, type AiAnswer } from "./extract.ts";
 import { checkQuotes } from "./quoteCheck.ts";
-import { readPdf, type Line } from "./readPdf.ts";
+import { readDocument, type Line } from "./readPdf.ts";
+import { selectLines } from "./selectPages.ts";
 
 export const SAVED_DIR = new URL("./saved/", import.meta.url);
 
@@ -30,7 +31,7 @@ export async function findSaved(hash: string): Promise<Saved | null> {
 
 type Checked = ReturnType<typeof checkQuotes> & { lines: Line[]; model: string };
 export type Analysis =
-  | (Checked & { source: "live" })
+  | (Checked & { source: "live"; pageCount: number; pagesRead: number[] })
   | (Checked & { source: "saved"; date: string })
   | { source: "unavailable"; message: "AI unavailable"; reason: "no_key" | "limit" | "failed"; lines: Line[] };
 
@@ -38,13 +39,16 @@ export async function analyze(
   data: Uint8Array,
   { apiKey = process.env.GROQ_API_KEY, callAi = callGroq, lookup = findSaved } = {},
 ): Promise<Analysis> {
-  const lines = await readPdf(data);
+  const { lines, pageCount } = await readDocument(data);
   let reason: "no_key" | "limit" | "failed" = "no_key";
 
   if (apiKey) {
     try {
-      const answer = await callAi(lines.map((line) => line.text).join("\n"), apiKey);
-      return { source: "live", model: MODEL, lines, ...checkQuotes(answer, lines) };
+      // The AI may get only some pages. The quote check below always gets every line.
+      const sent = selectLines(lines);
+      const answer = await callAi(sent.map((line) => line.text).join("\n"), apiKey);
+      const pagesRead = [...new Set(sent.map((line) => line.page))];
+      return { source: "live", model: MODEL, lines, pageCount, pagesRead, ...checkQuotes(answer, lines) };
     } catch (error) {
       reason = error instanceof AiError ? error.reason : "failed";
     }

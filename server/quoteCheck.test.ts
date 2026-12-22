@@ -66,6 +66,28 @@ test("two dollar amounts in the liability quote is unclear", () => {
   assert.equal(result.rejected.liability_amount, "quote has more than one dollar amount");
 });
 
+test("another liability amount elsewhere makes it unclear and reports both lines", () => {
+  for (const other of ["Personal Liability $300,000", "Coverage E is reduced to $25,000 by endorsement"]) {
+    const result = checkQuotes(good, [...lines, { page: 9, text: other }]);
+    assert.equal(result.facts.liability, null, other);
+    assert.deepEqual(
+      result.conflict.map((line) => line.text),
+      ["Coverage E - Personal Liability | $100,000", other],
+    );
+  }
+});
+
+test("the same amount elsewhere, or another coverage, is not a conflict", () => {
+  const extra = [
+    { page: 2, text: "Personal liability: $100,000" },
+    { page: 3, text: "Coverage F - Medical Payments: $5,000" },
+    { page: 4, text: "Personal liability is described below." },
+  ];
+  const result = checkQuotes(good, [...lines, ...extra]);
+  assert.equal(result.facts.liability?.value, 100_000);
+  assert.deepEqual(result.conflict, []);
+});
+
 test("extra spaces in a quote are ignored", () => {
   assert.ok(liability("100000", "  Coverage E - Personal   Liability | $100,000 "));
 });

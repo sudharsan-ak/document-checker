@@ -123,6 +123,9 @@ export function Results({ form, complete, result, facts, onType, onTryCorrected 
         )}
       </div>
 
+      {result.pagesRead && result.pageCount && result.pagesRead.length < result.pageCount && (
+        <p className="label">AI read {result.pagesRead.length} of {result.pageCount} pages</p>
+      )}
       {result.source === "saved" && (
         <p className="label">Saved AI answer: {result.model}, {readableDates(result.date ?? "")}</p>
       )}
@@ -136,6 +139,18 @@ export function Results({ form, complete, result, facts, onType, onTryCorrected 
             {TITLES[check.id]} <span>{STATUS[check.status]}</span>
           </h3>
           <p>{readableDates(check.message)}</p>
+          {check.id === "liability" && check.status === "unclear" && Boolean(result.conflict?.length) && (
+            <>
+              <p>Your policy shows different liability amounts:</p>
+              <ul>
+                {result.conflict!.map((line, index) => (
+                  <li key={index}>
+                    Page {line.page}: {line.text}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           {check.id === "liability" && check.status === "fail" && onTryCorrected && (
             <button className="primary" onClick={onTryCorrected}>Try the corrected policy</button>
           )}

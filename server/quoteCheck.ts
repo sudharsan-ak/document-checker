@@ -32,6 +32,23 @@ function datesIn(text: string): string[] {
   ];
 }
 
+const LIABILITY_LABEL = /\bpersonal liability\b|\bcoverage e\b/i;
+
+// Every dollar amount written in a line.
+const dollars = (text: string) =>
+  (text.match(/\$\s*\d[\d,]*(\.\d+)?/g) ?? []).map((found) => Number(found.replace(/[$,\s]/g, "")));
+
+// Looks through the whole document, including pages the AI never saw, for a liability
+// line with another amount. Returns the quoted line and the ones that disagree.
+function findConflict(amount: number, quoted: string, lines: Line[]): Line[] {
+  const other = lines.filter(
+    (line) => LIABILITY_LABEL.test(line.text) && dollars(line.text).some((found) => found !== amount),
+  );
+  if (other.length === 0) return [];
+  const first = lines.find((line) => tidy(line.text) === quoted)!;
+  return [first, ...other];
+}
+
 export function checkQuotes(answer: AiAnswer, lines: Line[]) {
   const texts = lines.map((line) => tidy(line.text));
   const rejected: Partial<Record<Field, string>> = {};
@@ -90,6 +107,12 @@ export function checkQuotes(answer: AiAnswer, lines: Line[]) {
     rejected.liability_amount = "quote has more than one dollar amount";
   }
 
+  let conflict: Line[] = [];
+  if (liabilityQuote && !rejected.liability_amount) {
+    conflict = findConflict(amount, liabilityQuote, lines);
+    if (conflict.length > 0) rejected.liability_amount = "the document shows different liability amounts";
+  }
+
   const start = answer.start_date.value;
   const end = answer.end_date.value;
   const startQuote = proof("start_date", (line) => datesIn(line).includes(start));
@@ -108,5 +131,5 @@ export function checkQuotes(answer: AiAnswer, lines: Line[]) {
     period: found({ start, end }, periodQuote),
     interestedParties: found(parties, partyQuote),
   };
-  return { facts, rejected };
+  return { facts, rejected, conflict };
 }
