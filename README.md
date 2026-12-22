@@ -82,7 +82,8 @@ No code from earlier projects was reused.
 
 ## Time and next steps
 
-- **Planning and design:** about 1 hour, plus earlier brainstorming that wasn't timed
-- **Building and testing:** about 2 hours
+- **Brainstorming, planning and design:** about 1 hour
+- **Building and testing:** 2 hours 15 minutes
+- **Written explanation and video:** 30 minutes
 
 **Next:** confirm amounts in tables, always use the insured address, and find out how often renters have documents rejected and whether they would check first.
