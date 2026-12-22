@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test \"checks/**/*.test.ts\"",
+    "test": "node --test \"checks/**/*.test.ts\" \"server/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "samples": "node scripts/make-samples.ts"
   },
@@ -12,5 +12,8 @@
     "@types/pdfkit": "^0.17.7",
     "pdfkit": "^0.21.0",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
   }
 }
