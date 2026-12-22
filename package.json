@@ -4,17 +4,29 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"checks/**/*.test.ts\" \"server/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.web.json",
     "samples": "node scripts/make-samples.ts",
-    "live": "node server/liveTest.ts"
+    "live": "node server/liveTest.ts",
+    "dev": "node server/index.ts --dev",
+    "build": "vite build",
+    "start": "vite build && node server/index.ts"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
     "@types/pdfkit": "^0.17.7",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "pdfkit": "^0.21.0",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
   },
   "dependencies": {
-    "pdfjs-dist": "^6.5.438"
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "express": "^5.3.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
