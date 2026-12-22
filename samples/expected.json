@@ -1,0 +1,71 @@
+{
+  "requirements": {
+    "tenantName": "Jordan Lee",
+    "address": "123 Main Street, Apt 204, Dallas, TX 75201",
+    "minLiability": 100000,
+    "activeOn": "2027-01-01",
+    "leaseEnds": "2027-12-31",
+    "interestedParty": "Maple Court Apartments"
+  },
+  "samples": [
+    {
+      "file": "low-coverage.pdf",
+      "verdict": "needs_fixing",
+      "problems": {
+        "liability": "fail"
+      }
+    },
+    {
+      "file": "low-coverage-corrected.pdf",
+      "verdict": "ready",
+      "problems": {}
+    },
+    {
+      "file": "same-address.pdf",
+      "verdict": "ready",
+      "problems": {}
+    },
+    {
+      "file": "wrong-unit.pdf",
+      "verdict": "needs_fixing",
+      "problems": {
+        "address": "fail"
+      }
+    },
+    {
+      "file": "no-unit.pdf",
+      "verdict": "check_yourself",
+      "problems": {
+        "address": "unclear"
+      }
+    },
+    {
+      "file": "missing-amount.pdf",
+      "verdict": "check_yourself",
+      "problems": {
+        "liability": "unclear"
+      }
+    },
+    {
+      "file": "expired.pdf",
+      "verdict": "needs_fixing",
+      "problems": {
+        "dates": "fail"
+      }
+    },
+    {
+      "file": "wrong-address.pdf",
+      "verdict": "needs_fixing",
+      "problems": {
+        "address": "fail"
+      }
+    },
+    {
+      "file": "car-insurance.pdf",
+      "verdict": "needs_fixing",
+      "problems": {
+        "policyType": "fail"
+      }
+    }
+  ]
+}

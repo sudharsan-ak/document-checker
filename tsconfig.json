@@ -8,5 +8,5 @@
     "erasableSyntaxOnly": true,
     "types": ["node"]
   },
-  "include": ["checks"]
+  "include": ["checks", "scripts"]
 }
