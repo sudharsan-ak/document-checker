@@ -1,0 +1,51 @@
+{
+  "sample": "same-address",
+  "sha256": "331d05fcf643a45f9b081873b7ad0b45cc5027c1ce10d890d68491fc55957f21",
+  "model": "openai/gpt-oss-120b",
+  "date": "2026-12-22",
+  "answer": {
+    "policy_type": {
+      "value": "renters",
+      "quotes": [
+        "HO-4 Tenant Policy Summary"
+      ]
+    },
+    "insured_name": {
+      "value": "Jordan Lee",
+      "quotes": [
+        "Jordan Lee | 123 Main St #204"
+      ]
+    },
+    "address": {
+      "value": "123 Main St #204, Dallas, TX 75201",
+      "quotes": [
+        "Jordan Lee | 123 Main St #204",
+        "Dallas, TX 75201"
+      ]
+    },
+    "liability_amount": {
+      "value": "100000",
+      "quotes": [
+        "Coverage E - Personal Liability | $100,000"
+      ]
+    },
+    "start_date": {
+      "value": "2026-03-15",
+      "quotes": [
+        "Effective 03/15/2026 through 03/15/2027"
+      ]
+    },
+    "end_date": {
+      "value": "2027-03-15",
+      "quotes": [
+        "Effective 03/15/2026 through 03/15/2027"
+      ]
+    },
+    "interested_party": {
+      "value": "Maple Court Apartments",
+      "quotes": [
+        "Additional interest: Maple Court Apartments"
+      ]
+    }
+  }
+}

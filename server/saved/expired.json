@@ -1,0 +1,50 @@
+{
+  "sample": "expired",
+  "sha256": "a0098e6781b75aab78668bca48b69358bd8c9305db4c3617f11964faac975975",
+  "model": "openai/gpt-oss-120b",
+  "date": "2026-12-22",
+  "answer": {
+    "policy_type": {
+      "value": "renters",
+      "quotes": [
+        "Renters Insurance Declarations"
+      ]
+    },
+    "insured_name": {
+      "value": "Jordan Lee",
+      "quotes": [
+        "Named insured: Jordan Lee"
+      ]
+    },
+    "address": {
+      "value": "123 Main Street, Apt 204, Dallas, TX 75201",
+      "quotes": [
+        "Insured location: 123 Main Street, Apt 204, Dallas, TX 75201"
+      ]
+    },
+    "liability_amount": {
+      "value": "100000",
+      "quotes": [
+        "Personal liability: $100,000"
+      ]
+    },
+    "start_date": {
+      "value": "2025-03-15",
+      "quotes": [
+        "Policy period: 03/15/2025 to 03/15/2026"
+      ]
+    },
+    "end_date": {
+      "value": "2026-03-15",
+      "quotes": [
+        "Policy period: 03/15/2025 to 03/15/2026"
+      ]
+    },
+    "interested_party": {
+      "value": "Maple Court Apartments",
+      "quotes": [
+        "Interested party: Maple Court Apartments"
+      ]
+    }
+  }
+}

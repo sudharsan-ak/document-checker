@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node --test \"checks/**/*.test.ts\" \"server/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "samples": "node scripts/make-samples.ts"
+    "samples": "node scripts/make-samples.ts",
+    "live": "node server/liveTest.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

@@ -1,0 +1,50 @@
+{
+  "sample": "car-insurance",
+  "sha256": "58421e34aed753cac961e98c4ba8b3c6885620cdfd3ac8168fc31d6d05e96e30",
+  "model": "openai/gpt-oss-120b",
+  "date": "2026-12-22",
+  "answer": {
+    "policy_type": {
+      "value": "other",
+      "quotes": [
+        "Personal Auto Policy Declarations"
+      ]
+    },
+    "insured_name": {
+      "value": "Jordan Lee",
+      "quotes": [
+        "Named insured: Jordan Lee"
+      ]
+    },
+    "address": {
+      "value": "123 Main Street, Apt 204, Dallas, TX 75201",
+      "quotes": [
+        "Garaging address: 123 Main Street, Apt 204, Dallas, TX 75201"
+      ]
+    },
+    "liability_amount": {
+      "value": "100000",
+      "quotes": [
+        "Bodily injury liability, each person: $100,000"
+      ]
+    },
+    "start_date": {
+      "value": "2026-03-15",
+      "quotes": [
+        "Policy period: 03/15/2026 to 03/15/2027"
+      ]
+    },
+    "end_date": {
+      "value": "2027-03-15",
+      "quotes": [
+        "Policy period: 03/15/2026 to 03/15/2027"
+      ]
+    },
+    "interested_party": {
+      "value": "Maple Court Apartments",
+      "quotes": [
+        "Interested party: Maple Court Apartments"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "sample": "no-unit",
+  "sha256": "108024e1c057a2dd97a3bda831c7abd5894be4df375c1ea933becac481971413",
+  "model": "openai/gpt-oss-120b",
+  "date": "2026-12-22",
+  "answer": {
+    "policy_type": {
+      "value": "renters",
+      "quotes": [
+        "CERTIFICATE OF RENTERS COVERAGE"
+      ]
+    },
+    "insured_name": {
+      "value": "Jordan Lee",
+      "quotes": [
+        "This confirms that Jordan Lee holds a renters insurance policy for the home"
+      ]
+    },
+    "address": {
+      "value": "123 Main Street, Dallas, TX 75201",
+      "quotes": [
+        "123 Main Street, Dallas, TX 75201"
+      ]
+    },
+    "liability_amount": {
+      "value": "100000",
+      "quotes": [
+        "Liability limit: $100,000"
+      ]
+    },
+    "start_date": {
+      "value": "2026-03-15",
+      "quotes": [
+        "Coverage begins 03/15/2026 and expires 03/15/2027."
+      ]
+    },
+    "end_date": {
+      "value": "2027-03-15",
+      "quotes": [
+        "Coverage begins 03/15/2026 and expires 03/15/2027."
+      ]
+    },
+    "interested_party": {
+      "value": "Maple Court Apartments",
+      "quotes": [
+        "Interested party: Maple Court Apartments"
+      ]
+    }
+  }
+}
