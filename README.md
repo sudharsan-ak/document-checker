@@ -2,6 +2,8 @@
 
 Checks a renters insurance PDF against what an apartment requires, **before** the renter sends it. It says whether the policy is ready, what to fix, or what it couldn't confirm.
 
+**Live demo:** https://document-checker-xkcj.onrender.com (free hosting, so the first load can take about a minute)
+
 ![Start screen](images/start.png)
 
 ![Results for the Missing amount sample](images/result.png)
