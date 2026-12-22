@@ -158,8 +158,8 @@ export function App() {
 
       {!result ? (
         <main className="start">
-          <h1>Check it before you send it</h1>
-          <p>Find out if your renters insurance meets your apartment's rules.</p>
+          <h1>Does your renters insurance meet the requirements?</h1>
+          <p>Upload your policy and enter what your apartment requires.</p>
           {samples}
           <form className="panel" onSubmit={submit} noValidate>
             <label
