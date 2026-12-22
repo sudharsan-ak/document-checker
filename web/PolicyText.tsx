@@ -11,11 +11,12 @@ const TAG: Record<Status, string> = { skipped: "", pass: "Passed", unclear: "Che
 
 interface Props {
   form: Form;
+  complete: boolean;
   result: ApiResult;
   typed: Partial<PolicyFacts>;
 }
 
-export function PolicyText({ form, result, typed }: Props) {
+export function PolicyText({ form, complete, result, typed }: Props) {
   const marks = new Map<string, Status>();
   const mark = (line: string, status: Status) => {
     const key = tidy(line);
@@ -30,6 +31,9 @@ export function PolicyText({ form, result, typed }: Props) {
   if (!result.facts?.liability) {
     for (const line of result.lines) if (/liability/i.test(line.text)) mark(line.text, "unclear");
   }
+
+  // No highlights or labels until the requirements are complete.
+  if (!complete) marks.clear();
 
   return (
     <section className="panel paper" aria-label="Text read from your PDF">
@@ -46,7 +50,7 @@ export function PolicyText({ form, result, typed }: Props) {
           </div>
         );
       })}
-      {result.lines.length > 0 && <p className="note">Text read from your PDF. Highlighted lines are the ones used.</p>}
+      {result.lines.length > 0 && <p className="note">Text read from your PDF.{complete && " Highlighted lines are the ones used."}</p>}
     </section>
   );
 }

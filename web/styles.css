@@ -21,7 +21,7 @@ h3 { font-size: 1rem; margin: 0; }
 p { margin: 0.35rem 0; }
 
 header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; min-height: 72px; padding: 0.75rem 1.5rem; background: var(--brand); color: #fff; }
-header strong { font-size: 1.2rem; }
+header button.title { font-size: 1.2rem; font-weight: 700; border: 0; padding: 0.25rem 0; }
 header .samples { margin-left: auto; }
 header > .samples > span { display: none; }
 
@@ -56,7 +56,7 @@ input[aria-invalid="true"] { border-color: var(--failed); }
 .start .primary { width: 100%; }
 .note { font-size: 0.85rem; color: #4a5f65; text-align: center; }
 
-.columns { display: grid; grid-template-columns: 280px minmax(0, 1fr) 400px; gap: 1.5rem; align-items: start; padding: 1.5rem; }
+.columns { display: grid; grid-template-columns: 380px minmax(0, 1fr) 380px; gap: 1.5rem; align-items: start; padding: 1.5rem; }
 .columns > form > button { width: 100%; margin-bottom: 0.5rem; }
 .columns .fields { grid-template-columns: 1fr; }
 .paper { padding: 2rem; overflow-wrap: anywhere; }
@@ -85,8 +85,9 @@ article p { color: #4a5f65; overflow-wrap: anywhere; }
 .label { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.5rem; border: 1px solid #7a949b; border-radius: 3px; }
 .type-value { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
 .reminder { margin: 0.75rem 0; }
+article > button { margin-top: 0.5rem; }
 
-@media (max-width: 1050px) {
+@media (max-width: 1150px) {
   .columns { grid-template-columns: 1fr; }
   /* The verdict comes first when the columns stack. */
   .columns > section[aria-live] { order: -1; }

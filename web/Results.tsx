@@ -1,8 +1,9 @@
 // Runs the same checks code as the tests, in the browser. No AI call here.
 import { useState, type FormEvent } from "react";
-import { checkDocument } from "../checks/checks.ts";
+import { checkDocument, parseAddress } from "../checks/checks.ts";
 import type { CheckResult, PolicyFacts } from "../checks/types.ts";
 import type { ApiResult } from "../server/apiTypes.ts";
+import { readableDates } from "./format.ts";
 import { toAmount, toRequirements, type Form } from "./form.ts";
 
 const TITLES: Record<CheckResult["id"], string> = {
@@ -20,6 +21,16 @@ const UNAVAILABLE = {
   limit: "the free limit is reached",
   failed: "the AI call failed",
 };
+
+// A typed value the checks cannot use gets no "Confirmed by you" label.
+function isUsable(id: CheckResult["id"], facts: PolicyFacts): boolean {
+  if (id === "liability") return (facts.liability?.value ?? 0) > 0; // NaN is not above zero
+  if (id === "address") return Boolean(parseAddress(facts.address?.value ?? "").number);
+  if (id === "name") return /\p{L}/u.test(facts.insuredName?.value ?? "");
+  if (id === "interestedParty") return /\p{L}/u.test(facts.interestedParties?.value.join("") ?? "");
+  if (id === "dates") return Boolean(facts.period && facts.period.value.start <= facts.period.value.end);
+  return true;
+}
 
 // The input for one missing fact. The person gives the value; the code still decides.
 function TypeValue({ id, onType }: { id: CheckResult["id"]; onType: (change: Partial<PolicyFacts>) => void }) {
@@ -95,7 +106,8 @@ export function Results({ form, complete, result, facts, onType, onTryCorrected 
   const checks = [...report.checks].sort((a, b) => ORDER[a.status] - ORDER[b.status]);
   const count = (status: string) => checks.filter((c) => c.status === status).length;
   const total = checks.length - count("skipped");
-  const reminders = checks.flatMap((c) => c.reminder ?? []);
+  // The checks decide whether a reminder is due. The page words it.
+  const endsEarly = checks.some((c) => c.reminder) ? facts.period?.value.end : undefined;
 
   return (
     <section aria-live="polite">
@@ -112,7 +124,7 @@ export function Results({ form, complete, result, facts, onType, onTryCorrected 
       </div>
 
       {result.source === "saved" && (
-        <p className="label">Saved AI answer: {result.model}, {result.date}</p>
+        <p className="label">Saved AI answer: {result.model}, {readableDates(result.date ?? "")}</p>
       )}
       {result.source === "unavailable" && result.reason && (
         <p className="label">AI unavailable: {UNAVAILABLE[result.reason]}. Type the values from your policy.</p>
@@ -123,17 +135,19 @@ export function Results({ form, complete, result, facts, onType, onTryCorrected 
           <h3>
             {TITLES[check.id]} <span>{STATUS[check.status]}</span>
           </h3>
-          <p>{check.message}</p>
-          {check.confirmedByPerson && <p className="label">Confirmed by you</p>}
+          <p>{readableDates(check.message)}</p>
+          {check.id === "liability" && check.status === "fail" && onTryCorrected && (
+            <button className="primary" onClick={onTryCorrected}>Try the corrected policy</button>
+          )}
+          {check.confirmedByPerson && isUsable(check.id, facts) && <p className="label">Confirmed by you</p>}
           {(check.status === "unclear" || check.confirmedByPerson) && <TypeValue id={check.id} onType={onType} />}
         </article>
       ))}
 
-      {reminders.map((reminder) => (
-        <p key={reminder} className="panel reminder">Reminder: {reminder}</p>
-      ))}
-      {onTryCorrected && (
-        <button className="primary" onClick={onTryCorrected}>Try the corrected policy</button>
+      {endsEarly && (
+        <p className="panel reminder">
+          This policy ends {readableDates(endsEarly)}, before your lease does. Send the renewed copy by then.
+        </p>
       )}
     </section>
   );

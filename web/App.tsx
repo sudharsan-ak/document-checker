@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import type { PolicyFacts } from "../checks/types.ts";
 import expected from "../samples/expected.json";
 import type { ApiResult } from "../server/apiTypes.ts";
 import { EMPTY, formErrors, type Form } from "./form.ts";
+import { money } from "./format.ts";
+import { MoreSamples } from "./MoreSamples.tsx";
 import { PolicyText } from "./PolicyText.tsx";
 import { RequirementFields } from "./RequirementFields.tsx";
 import { Results } from "./Results.tsx";
@@ -30,7 +32,7 @@ const NO_FACTS: PolicyFacts = {
   interestedParties: null,
 };
 
-const SAMPLE_FORM: Form = { ...expected.requirements, minLiability: String(expected.requirements.minLiability) };
+const SAMPLE_FORM: Form = { ...expected.requirements, minLiability: money(expected.requirements.minLiability) };
 
 export function App() {
   const [form, setForm] = useState<Form>(EMPTY);
@@ -42,9 +44,15 @@ export function App() {
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  // Each analysis gets a number. A reply that arrives after "Start over" is ignored.
+  const latest = useRef(0);
+  const [round, setRound] = useState(0);
+
   const errors = formErrors(form);
+  const complete = Object.keys(errors).length === 0;
 
   async function analyzeFile(pdf: Blob) {
+    const mine = ++latest.current;
     setBusy(true);
     setError("");
     try {
@@ -54,7 +62,9 @@ export function App() {
         body: pdf,
       });
       const body = await response.json();
+      if (mine !== latest.current) return;
       setTyped({});
+      setRound(mine);
       if (response.ok) setResult(body);
       // A scan has no text to read, so the person types the values instead.
       else if (body.code === "no_text") setResult({ source: "unavailable", lines: [], facts: null });
@@ -63,10 +73,11 @@ export function App() {
         setError(body.message);
       }
     } catch {
+      if (mine !== latest.current) return;
       setResult(null);
       setError("Could not reach the server. Try again.");
     } finally {
-      setBusy(false);
+      if (mine === latest.current) setBusy(false);
     }
   }
 
@@ -75,13 +86,16 @@ export function App() {
     setForm(SAMPLE_FORM);
     setSubmitted(false);
     setBusy(true);
+    const before = latest.current;
     try {
       const response = await fetch(`/samples/${id}.pdf`);
       if (!response.ok) throw new Error();
       const pdf = new File([await response.blob()], `${id}.pdf`, { type: "application/pdf" });
+      if (before !== latest.current) return;
       setFile(pdf);
       await analyzeFile(pdf);
     } catch {
+      if (before !== latest.current) return;
       setError("Could not load the sample.");
       setBusy(false);
     }
@@ -91,7 +105,7 @@ export function App() {
     event.preventDefault();
     setSubmitted(true);
     if (!file) return setError("Add your insurance PDF first.");
-    if (Object.keys(errors).length === 0) void analyzeFile(file);
+    if (complete) void analyzeFile(file);
   }
 
   function choose(pdf: File | undefined) {
@@ -101,11 +115,22 @@ export function App() {
     setError("");
   }
 
-  function startOver() {
+  // Keeps the requirements, for trying another document against the same apartment.
+  function uploadAnother() {
     setResult(null);
     setFile(null);
     setSample("");
     setError("");
+  }
+
+  // Back to an empty start screen. Nothing from the last document is kept.
+  function startOver() {
+    latest.current++;
+    uploadAnother();
+    setForm(EMPTY);
+    setTyped({});
+    setSubmitted(false);
+    setBusy(false);
   }
 
   const sampleButton = ([id, label]: string[]) => (
@@ -118,17 +143,14 @@ export function App() {
     <div className="samples">
       <span>Try a sample</span>
       {MAIN_SAMPLES.map(sampleButton)}
-      <details>
-        <summary>More samples</summary>
-        <div>{MORE_SAMPLES.map(sampleButton)}</div>
-      </details>
+      <MoreSamples>{MORE_SAMPLES.map(sampleButton)}</MoreSamples>
     </div>
   );
 
   return (
     <>
       <header>
-        <strong>Document checker</strong>
+        <button type="button" className="title" onClick={startOver}>Document checker</button>
         <span>Use sample documents only</span>
         {result && samples}
       </header>
@@ -170,14 +192,15 @@ export function App() {
             <h2>Your apartment requires</h2>
             <RequirementFields form={form} errors={errors} onChange={setForm} />
             <button className="primary" disabled={busy}>{busy ? "Reading your PDF..." : "Check document"}</button>
-            <button type="button" disabled={busy} onClick={startOver}>Upload another PDF</button>
+            <button type="button" disabled={busy} onClick={uploadAnother}>Upload another PDF</button>
+            <button type="button" onClick={startOver}>Start over</button>
             <p className="note">PDF text, including name and address, is sent to Groq.</p>
           </form>
-          <PolicyText form={form} result={result} typed={typed} />
+          <PolicyText form={form} complete={complete} result={result} typed={typed} />
           <Results
-            key={`${sample}-${file?.name}`}
+            key={round}
             form={form}
-            complete={Object.keys(errors).length === 0}
+            complete={complete}
             result={result}
             facts={{ ...NO_FACTS, ...result.facts, ...typed }}
             onType={(change) => setTyped((old) => ({ ...old, ...change }))}
